@@ -1,0 +1,20 @@
+services:
+  nats:
+    image: "fb73a32e4d09"
+    container_name: nats
+    environment:
+      - SERVER_NAME=nats
+    command: ["--config", "/etc/nats-config/nats.conf"]
+    restart: always
+    healthcheck:
+      test: ["CMD", "/app/healthcheck.sh"]
+      interval: 1s
+      timeout: 1s
+      retries: 120
+      start_period: 1s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "4222:4222"
+    volumes:
+      - ./tmp/js:/var/nats-jetstream/jetstream
